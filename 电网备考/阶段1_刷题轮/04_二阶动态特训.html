@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>阶段1刷题轮 · 第4课 — 二阶动态特训</title>
+<style>
+:root {
+  --ink: #1e2130;
+  --ink-soft: #4a5068;
+  --ink-faint: #8a90a6;
+  --accent: #4338d6;
+  --blue: #0b5aa8;
+  --blue-deep: #083d75;
+  --blue-soft: #e7f3fb;
+  --blue-border: #b9dcf2;
+  --gold: #b07800;
+  --gold-soft: #fff7e0;
+  --gold-border: #ecd9a8;
+  --green: #1f7a3d;
+  --green-soft: #e8f6ec;
+  --green-border: #bfe3cc;
+  --red: #c23a3a;
+  --line: #e3e5ee;
+  --bg: #f7f8fb;
+  --card: #ffffff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.75;
+  font-size: 16px;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 36px 22px 60px; }
+
+.hero {
+  background: linear-gradient(135deg, #083d75 0%, #0b5aa8 55%, #1e90d6 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 32px 30px 28px;
+  box-shadow: 0 12px 32px rgba(11, 90, 168, 0.25);
+  margin-bottom: 24px;
+}
+.hero .kicker { font-size: 13px; letter-spacing: 3px; opacity: .85; margin: 0 0 6px; font-weight: 600; }
+.hero h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: 1px; }
+.hero p { margin: 0; opacity: .92; font-size: 14.5px; max-width: 640px; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.hero .chip {
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px; padding: 3px 14px; font-size: 12.5px;
+}
+
+.back { display: inline-block; margin-bottom: 14px; font-size: 13.5px; color: var(--ink-soft); text-decoration: none; }
+.back:hover { color: var(--blue); }
+
+section.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 30px 22px;
+  margin-bottom: 18px;
+}
+section.card > h2 {
+  font-size: 19px; margin: 0 0 4px; color: var(--blue-deep);
+  display: flex; align-items: center; gap: 10px;
+}
+section.card > h2 .secno {
+  background: var(--blue); color: #fff; border-radius: 8px;
+  font-size: 13px; padding: 2px 10px; letter-spacing: 1px; flex: 0 0 auto;
+}
+section.card > .lead { font-size: 13.5px; color: var(--ink-soft); margin: 0 0 16px; }
+
+h3.block { font-size: 15.5px; margin: 22px 0 8px; color: var(--ink); }
+p { font-size: 14px; margin: 0 0 10px; }
+
+.know {
+  background: var(--blue-soft);
+  border: 1px solid var(--blue-border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.know b { color: var(--blue-deep); }
+.know .kt { font-size: 12px; letter-spacing: 2px; color: var(--blue); font-weight: 700; display: block; margin-bottom: 4px; }
+
+table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+table.cmp th { background: var(--blue-soft); color: var(--blue-deep); padding: 8px 10px; border: 1px solid var(--blue-border); text-align: left; }
+table.cmp td { padding: 8px 10px; border: 1px solid var(--line); vertical-align: top; }
+table.cmp td:first-child { font-weight: 600; white-space: nowrap; }
+
+.formula {
+  background: #f4f6ff;
+  border: 1px solid #d9defc;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 12px 0;
+  font-size: 14.5px;
+  font-family: "Cambria Math", "Times New Roman", serif;
+}
+.formula .cond { display: block; font-size: 12px; color: var(--ink-faint); font-family: inherit; margin-top: 4px; }
+
+.warn {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-border);
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.warn b { color: var(--gold); }
+
+.q {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px 14px;
+  margin: 14px 0;
+  background: #fff;
+}
+.q .qhead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.q .qno {
+  background: var(--blue); color: #fff; border-radius: 7px;
+  font-size: 12.5px; font-weight: 700; padding: 2px 11px; letter-spacing: 1px; flex: 0 0 auto;
+}
+.q .stars { color: var(--gold); font-size: 12px; letter-spacing: 2px; }
+.q .qtype { font-size: 12px; color: var(--ink-faint); margin-left: auto; }
+.q .qbody { font-size: 14px; margin: 0 0 4px; }
+.q .qbody .circuit { font-family: "Cambria Math", "Times New Roman", serif; background: #f7f8fb; border: 1px dashed var(--line); border-radius: 8px; padding: 8px 14px; margin: 8px 0; font-size: 13.5px; }
+
+details.sol { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+details.sol summary {
+  cursor: pointer; font-size: 13px; font-weight: 700; color: var(--accent);
+  user-select: none; list-style: none;
+}
+details.sol summary::before { content: "▸ "; }
+details.sol[open] summary::before { content: "▾ "; }
+details.sol .step { font-size: 13.5px; margin: 8px 0; }
+details.sol .ans {
+  background: var(--green-soft); border: 1px solid var(--green-border); color: var(--green);
+  border-radius: 8px; padding: 6px 14px; font-size: 13.5px; font-weight: 700;
+  display: inline-block; margin: 8px 0 4px;
+}
+details.sol .note {
+  background: var(--gold-soft); border: 1px solid var(--gold-border);
+  border-radius: 8px; padding: 8px 14px; font-size: 12.5px; margin-top: 8px;
+}
+details.sol .note b { color: var(--gold); }
+
+.check { list-style: none; padding: 0; margin: 10px 0 0; }
+.check li { padding: 6px 0 6px 30px; position: relative; font-size: 13.5px; border-bottom: 1px dashed var(--line); }
+.check li:last-child { border-bottom: none; }
+.check li::before { content: "☐"; position: absolute; left: 6px; color: var(--blue); font-size: 16px; }
+
+a.next-card {
+  display: block; background: linear-gradient(135deg, #083d75 0%, #0b5aa8 60%, #1e90d6 100%);
+  color: #fff; border-radius: 14px; padding: 22px 26px;
+  text-decoration: none; margin: 22px 0 14px;
+}
+a.next-card .dir { font-size: 12px; letter-spacing: 2px; opacity: .85; margin-bottom: 4px; }
+a.next-card .title { font-size: 16.5px; font-weight: 700; }
+a.next-card:hover { opacity: .94; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.pager a {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 14px 18px; text-decoration: none; color: inherit;
+}
+.pager a:hover { border-color: var(--blue-border); }
+.pager .dir { font-size: 12px; color: var(--ink-faint); margin-bottom: 2px; }
+.pager .title { font-size: 14px; font-weight: 600; }
+
+footer { margin-top: 30px; text-align: center; font-size: 13px; color: var(--ink-faint); }
+footer a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px dashed var(--ink-faint); }
+
+@media (max-width: 640px) {
+  .hero { padding: 24px 20px; }
+  section.card { padding: 20px 18px 16px; }
+  .pager { grid-template-columns: 1fr; }
+}
+@media print { body { background: #fff; } section.card { break-inside: avoid; } .q { break-inside: avoid; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<a class="back" href="index.html">← 返回阶段1刷题轮目录</a>
+
+<!-- ================= 头部 ================= -->
+<div class="hero">
+  <p class="kicker">阶段 1 · 刷题轮 · 第 4 课 · 2026-12-08</p>
+  <h1>二阶动态特训</h1>
+  <p>一阶三要素的续集：RLC 二阶电路 —— 30 秒判型（过阻尼 / 临界 / 欠阻尼）→ 写响应表达式 → 定初末条件。考研与期末的区分度章，判型对了大题一半分到手。</p>
+  <div class="meta">
+    <span class="chip">16 题 · 6 例题精讲 + 10 限时训练</span>
+    <span class="chip">限时训练建议 40 分钟</span>
+    <span class="chip">对应知识轮第 4 课</span>
+  </div>
+</div>
+
+<!-- ================= 一、本课定位 ================= -->
+<section class="card">
+  <h2><span class="secno">壹</span>本课定位：从"一条指数"到"两种性格"</h2>
+  <p class="lead">一阶电路只有一条路——单调指数逼近；二阶电路多了一个自由度，出现了"振荡"这个新性格。</p>
+
+  <p>第 3 课的三要素法在这里<b>只解决一半问题</b>：终值（特解）照用，但齐次解从"一项指数"变成"两项"，两项系数怎么配、会不会振荡，全由<b>判型</b>决定。所以二阶题的得分结构是：判型（30 秒）+ 写通解形状（1 分钟）+ 解初条件（2 分钟）——本课 16 题专练这条流水线，把它练成一阶三要素那样的条件反射。</p>
+
+  <div class="warn"><b>数字约定</b>：本课全部参数刻意选干净数字（s 根为整数或 ±j√3），为的是让你把脑力全花在流程上。考研实战遇到丑数字时，流程不变、算术慢一点而已。</div>
+</section>
+
+<!-- ================= 二、判型速查 ================= -->
+<section class="card">
+  <h2><span class="secno">贰</span>判型速查表：30 秒定性格</h2>
+  <p class="lead">以 RLC 串联（响应量为 u<sub>C</sub>）为例；并联 GCL 对偶（α 换 G/2C），判据完全同形。</p>
+
+  <div class="formula">
+    特征方程：s² + 2α·s + ω₀² = 0　→　s<sub>1,2</sub> = −α ± √(α² − ω₀²)
+    <span class="cond">串联：α = R / 2L，ω₀ = 1/√(LC)；并联：α = 1 / 2RC（对偶记忆：R 与 L/C 互换）</span>
+  </div>
+
+  <table class="cmp">
+    <tr><th>判据</th><th>型</th><th>特征根</th><th>齐次解形状</th><th>物理性格</th></tr>
+    <tr><td>α &gt; ω₀</td><td>过阻尼</td><td>两个不等负实根 s<sub>1</sub> ≠ s<sub>2</sub></td><td>A₁e<sup>s₁t</sup> + A₂e<sup>s₂t</sup></td><td>单调爬行，不振荡（两次指数叠加）</td></tr>
+    <tr><td>α = ω₀</td><td>临界阻尼</td><td>重根 s = −α</td><td>(A₁ + A₂t)·e<sup>−αt</sup></td><td>不振荡地最快回到稳态——"界碑型"</td></tr>
+    <tr><td>α &lt; ω₀</td><td>欠阻尼</td><td>共轭复根 −α ± jω<sub>d</sub></td><td>e<sup>−αt</sup>(B₁cos ω<sub>d</sub>t + B₂sin ω<sub>d</sub>t)</td><td>衰减振荡，ω<sub>d</sub> = √(ω₀² − α²)</td></tr>
+  </table>
+
+  <div class="know">
+    <span class="kt">本课三组"基准参数"（L = 1 H，下同，贯穿全课）</span>
+    <b>过阻尼</b>：R = 4 Ω，L = 1 H，C = 1/3 F → α = 2，ω₀ = √3，s = −1、−3。<br>
+    <b>临界</b>：R = 2 Ω，L = 1 H，C = 1 F → α = ω₀ = 1，重根 s = −1。<br>
+    <b>欠阻尼</b>：R = 2 Ω，L = 1 H，C = 1/4 F → α = 1，ω₀ = 2，s = −1 ± j√3，ω<sub>d</sub> = √3。<br>
+    三组数字反复出现——判型练到看见 R、L、C 三秒出根，后面所有题都是这三组数字的变奏。
+  </div>
+
+  <div class="warn"><b>勾股自检</b>：α² − ω₀² 的算术必须验算——判错型（把欠写成过）后面全错但很难自查。快速法：s 实部 −α 必为负；过阻尼两根之积 = ω₀²、两根之和 = −2α，解出的根"对和、对积"即可信。</div>
+</section>
+
+<!-- ================= 三、四步流水线 ================= -->
+<section class="card">
+  <h2><span class="secno">叁</span>四步流水线：二阶大题标准解法</h2>
+  <p class="lead">期末大题"二阶电路求响应"按这四步走，每步 1-2 行写满即得分点。</p>
+
+  <table class="cmp">
+    <tr><th>步骤</th><th>动作</th><th>得分点</th></tr>
+    <tr><td>① 判型</td><td>算 α、ω₀ → 三选一 → 解出特征根 s<sub>1,2</sub></td><td>判据 + 根各 2-3 分</td></tr>
+    <tr><td>② 特解</td><td>稳态值 u<sub>C</sub>(∞)：电容开路 / 电感短路后的直流电路</td><td>零输入特解 = 0；直流激励特解 = 稳态值</td></tr>
+    <tr><td>③ 通解</td><td>特解 + 按型写齐次形状（两个待定系数 A₁、A₂ 或 B₁、B₂）</td><td>形状对即给分</td></tr>
+    <tr><td>④ 定系数</td><td>u<sub>C</sub>(0⁺) 由换路定则；u<sub>C</sub>′(0⁺) = i<sub>L</sub>(0⁺)/C（电容伏安关系）→ 两个方程解两个系数</td><td>初条件方程是隐藏大头</td></tr>
+  </table>
+
+  <div class="know">
+    <span class="kt">初条件的第二方程（二阶题的命门）</span>
+    换路定则只给 u<sub>C</sub>(0⁺) 和 i<sub>L</sub>(0⁺) 两个"状态量"；而待定系数要的是响应量<b>及其导数</b>在 0⁺ 的值。桥就是 C 的伏安关系：<b>du<sub>C</sub>/dt = i<sub>C</sub> / C</b>——串联电路里 i<sub>C</sub> = i<sub>L</sub>，所以 u<sub>C</sub>′(0⁺) = i<sub>L</sub>(0⁺)/C。每道大题都要过这座桥，方向（充电为正）别接反。
+  </div>
+
+  <div class="warn"><b>与第 3 课的衔接</b>：端口戴维南在二阶照样用——判型用的 R 是"从储能元件端口看的等效电阻"，电阻网络复杂时先做第 3 课的"置零源、求 R<sub>eq</sub>"再判型（练 10 压轴就是这套路）。τ 换成了 α 和 ω₀，端口思想不变。</div>
+</section>
+
+<!-- ================= 四、例题精讲 ================= -->
+<section class="card">
+  <h2><span class="secno">肆</span>例题精讲 × 6</h2>
+  <p class="lead">每题先自己 3 分钟，再看解法。前 5 题全部用"贰"里三组基准参数的变奏——注意流程，别管数字眼熟。</p>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">例 1</span><span class="stars">★</span><span class="qtype">判型速算</span></div>
+    <p class="qbody">三组 RLC 串联电路：① R = 4 Ω, L = 1 H, C = 1/3 F；② R = 2 Ω, L = 1 H, C = 1 F；③ R = 2 Ω, L = 1 H, C = 1/4 F。各判型并写出特征根。</p>
+    <details class="sol"><summary>展开解法</summary>
+      <div class="step"><b>①</b>α = R/2L = 2，ω₀ = 1/√(1 × 1/3) = √3 ≈ 1.73 → α &gt; ω₀ <b>过阻尼</b>；s = −2 ± √(4−3) = −2 ± 1 → <b>s = −1, −3</b>。</div>
+      <div class="step"><b>②</b>α = 1，ω₀ = 1 → α = ω₀ <b>临界</b>；重根 <b>s = −1</b>（二重）。</div>
+      <div class="step"><b>③</b>α = 1，ω₀ = 1/√(1/4) = 2 → α &lt; ω₀ <b>欠阻尼</b>；ω<sub>d</sub> = √(4−1) = √3，<b>s = −1 ± j√3</b>。</div>
+      <div class="ans">① 过阻尼 s=−1,−3；② 临界 s=−1 重根；③ 欠阻尼 s=−1±j√3</div>
+      <div class="note"><b>点评</b>：判型三秒动作：算 α → 算 ω₀ → 比。全课三组基准参数从此刻起是你的"参照系"——考场上先在心里对表，数字丑也知道方向。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">例 2</span><span class="stars">★★</span><span class="qtype">过阻尼零输入响应</span></div>
+    <p class="qbody">RLC 串联（R = 4 Ω, L = 1 H, C = 1/3 F），t &lt; 0 时电容已充电 u<sub>C</sub>(0⁻) = 12 V，电感电流为零。t = 0 开关闭合放电。求 u<sub>C</sub>(t)。</p>
+    <details class="sol"><summary>展开解法</summary>
+      <div class="step"><b>① 判型</b>（例 1①）：过阻尼，s = −1、−3。</div>
+      <div class="step"><b>② 特解</b>：零输入、无源 → u<sub>C</sub>p = 0。</div>
+      <div class="step"><b>③ 通解</b>：u<sub>C</sub> = A₁e⁻ᵗ + A₂e⁻³ᵗ。</div>
+      <div class="step"><b>④ 定系数</b>：换路定则 u<sub>C</sub>(0⁺) = 12 → A₁ + A₂ = 12；i(0⁺) = 0 → u<sub>C</sub>′(0⁺) = i(0⁺)/C = 0 → −A₁ − 3A₂ = 0 → A₁ = −3A₂。代入：−3A₂ + A₂ = 12 → A₂ = −6，A₁ = 18。</div>
+      <div class="ans">u<sub>C</sub>(t) = 18e⁻ᵗ − 6e⁻³ᵗ V　(t ≥ 0)</div>
+      <div class="note"><b>点评</b>：两个方程、两个未知数，第二个方程永远是"导数 = i/C"。验算：t=0 时 18−6=12 ✓；导数 −18+18=0 ✓。自检 5 秒，考卷上值得写。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">例 3</span><span class="stars">★★</span><span class="qtype">临界阻尼响应</span></div>
+    <p class="qbody">RLC 串联（R = 2 Ω, L = 1 H, C = 1 F），u<sub>C</sub>(0⁻) = 8 V，i(0⁻) = 0，零输入放电。求 u<sub>C</sub>(t) 并定性说明其形状。</p>
+    <details class="sol"><summary>展开解法</summary>
+      <div class="step"><b>①②</b>临界（重根 s = −1），特解 0。</div>
+      <div class="step"><b>③ 通解</b>：u<sub>C</sub> = (A₁ + A₂t)e⁻ᵗ。</div>
+      <div class="step"><b>④ 定系数</b>：u<sub>C</sub>(0) = A₁ = 8；u<sub>C</sub>′ = A₂e⁻ᵗ − (A₁ + A₂t)e⁻ᵗ → u<sub>C</sub>′(0) = A₂ − A₁ = 0 → A₂ = 8。</div>
+      <div class="ans">u<sub>C</sub>(t) = 8(1 + t)e⁻ᵗ V　(t ≥ 0)</div>
+      <div class="note"><b>点评</b>：形状 = "先冲高再回落"——t &gt; 0 后 (1+t) 增、e⁻ᵗ 减，乘积在 t=0 附近达峰后单调衰减、<b>不振荡但不过零</b>。临界是过/欠的分界牌：参数再小一点（R &lt; 2）就进入振荡世界。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">例 4</span><span class="stars">★★</span><span class="qtype">欠阻尼响应</span></div>
+    <p class="qbody">RLC 串联（R = 2 Ω, L = 1 H, C = 1/4 F），u<sub>C</sub>(0⁻) = 10 V，i(0⁻) = 0，零输入放电。求 u<sub>C</sub>(t)（保留 B₁、B₂ 形式）。</p>
+    <details class="sol"><summary>展开解法</summary>
+      <div class="step"><b>①</b>欠阻尼，s = −1 ± j√3，ω<sub>d</sub> = √3。</div>
+      <div class="step"><b>③ 通解</b>：u<sub>C</sub> = e⁻ᵗ(B₁cos√3·t + B₂sin√3·t)。</div>
+      <div class="step"><b>④</b>：u<sub>C</sub>(0) = B₁ = 10；u<sub>C</sub>′ = e⁻ᵗ[−B₁√3 sin√3t + B₂√3 cos√3t] − e⁻ᵗ[B₁cos√3t + B₂sin√3t] → u<sub>C</sub>′(0) = B₂√3 − B₁ = 0 → B₂ = 10/√3。</div>
+      <div class="ans">u<sub>C</sub>(t) = e⁻ᵗ[10cos√3·t + (10/√3)sin√3·t] V　(t ≥ 0)</div>
+      <div class="note"><b>点评</b>：求导时 <b>e⁻ᵗ 这一项也要乘导</b>（乘积法则）——漏掉第二项是欠阻尼定系数的第一大错。验算 t=0：10 ✓；导数 0 − 10 + 10 = 0 ✓。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">例 5</span><span class="stars">★★★</span><span class="qtype">直流激励全响应</span></div>
+    <p class="qbody">例 2 电路（R = 4 Ω, L = 1 H, C = 1/3 F）改为：t = 0 接 12 V 直流源（串联接入），初始储能为零。求 u<sub>C</sub>(t) 并指出其与例 2 的关系。</p>
+    <details class="sol"><summary>展开解法</summary>
+      <div class="step"><b>② 特解</b>：稳态时 C 开路 → u<sub>C</sub>p = u<sub>C</sub>(∞) = 12 V（源电压全落在电容上）。</div>
+      <div class="step"><b>③ 通解</b>：u<sub>C</sub> = 12 + A₁e⁻ᵗ + A₂e⁻³ᵗ（根同例 2：−1、−3）。</div>
+      <div class="step"><b>④</b>：u<sub>C</sub>(0) = 12 + A₁ + A₂ = 0 → A₁ + A₂ = −12；u<sub>C</sub>′(0) = i(0)/C = 0 → −A₁ − 3A₂ = 0 → A₁ = −3A₂ → −3A₂ + A₂ = −12 → A₂ = 6，A₁ = −18。</div>
+      <div class="ans">u<sub>C</sub>(t) = 12 − 18e⁻ᵗ + 6e⁻³ᵗ V　(t ≥ 0)</div>
+      <div class="note"><b>点评</b>：与例 2 对比——齐次部分系数恰为相反数（18→−18、−6→6），因为通解完全相同而边界条件由"从 12 放到 0"换成"从 0 充到 12"。<b>零状态充电 = 零输入放电的镜像</b>，这就是二阶的"三要素直觉"。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">例 6</span><span class="stars">★★★</span><span class="qtype">端口等效判型 · 大题骨架</span></div>
+    <p class="qbody">电路：L = 1 H 与 C = 1/3 F 串联支路，经含源电阻网络接端口；独立源置零后从 L-C 端口求得等效电阻 R<sub>eq</sub> = 4 Ω；换路前电路稳态，i<sub>L</sub>(0⁻) = 0，u<sub>C</sub>(0⁻) = 6 V；另有 i<sub>L</sub>(0⁻) 修正条件 i<sub>L</sub>(0⁺) = 2 A（冲激注入，本题作为给定）。判断响应类型并写出 u<sub>C</sub>(t)。</p>
+    <details class="sol"><summary>展开解法</summary>
+      <div class="step"><b>① 判型</b>：R<sub>eq</sub> = 4 Ω, L = 1 H, C = 1/3 F → 与基准过阻尼同参数：s = −1、−3 过阻尼。</div>
+      <div class="step"><b>②</b>零输入特解 0；<b>③</b> u<sub>C</sub> = A₁e⁻ᵗ + A₂e⁻³ᵗ。</div>
+      <div class="step"><b>④</b>：u<sub>C</sub>(0) = A₁ + A₂ = 6；u<sub>C</sub>′(0) = i<sub>L</sub>(0⁺)/C = 2 × 3 = 6 → −A₁ − 3A₂ = 6。两式相加：−2A₂ = 12 → A₂ = −6，A₁ = 12。</div>
+      <div class="ans">u<sub>C</sub>(t) = 12e⁻ᵗ − 6e⁻³ᵗ V　(t ≥ 0)，过阻尼</div>
+      <div class="note"><b>点评</b>：本题两个考点叠一次——① 判型的 R 用<b>端口等效</b>（电阻网络再复杂也压扁成一个 R）；② i(0) ≠ 0 时导数初条件直接吃进系数方程。两个都是期末大题的标准得分点，缺一个整题就散了。</div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= 五、限时训练 ================= -->
+<section class="card">
+  <h2><span class="secno">伍</span>限时训练 × 10</h2>
+  <p class="lead">整段计时 40 分钟，不看书不翻笔记。做完再对答案，每题都有考点标注。</p>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 1</span><span class="stars">★</span><span class="qtype">判型速算</span></div>
+    <p class="qbody">RLC 串联：R = 3 Ω, L = 1 H, C = 1/9 F。判型并求特征根。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">α = 1.5，ω₀ = 1/√(1/9) = 3 → α &lt; ω₀ 欠阻尼；ω<sub>d</sub> = √(9 − 2.25) = √6.75 = (3√3)/2 ≈ 2.598。s = −1.5 ± j(3√3)/2。</div>
+      <div class="ans">欠阻尼，s = −1.5 ± j(3√3)/2</div>
+      <div class="note"><b>错因对照</b>：α 用公式 R/2L 而不是 R/L、更不是 1/2RC（那是并联式）。三个公式考前必须分流清晰。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 2</span><span class="stars">★★</span><span class="qtype">根反推参数</span></div>
+    <p class="qbody">某 RLC 串联电路过阻尼，特征根 s₁ = −1、s₂ = −3，L = 1 H。求 R 与 C。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">根和 = −2α = −4 → α = 2 = R/2L → R = 4 Ω；根积 = ω₀² = 3 = 1/LC → C = 1/3 F。</div>
+      <div class="ans">R = 4 Ω，C = 1/3 F（即基准过阻尼组）</div>
+      <div class="note"><b>错因对照</b>："根和 = −2α、根积 = ω₀²"两关系 5 秒解决反推题——比重新解方程快得多。这是"勾股自检"的同一条韦达定理。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 3</span><span class="stars">★★</span><span class="qtype">过阻尼全响应</span></div>
+    <p class="qbody">RLC 串联（R = 4 Ω, L = 1 H, C = 1/3 F），零输入放电，u<sub>C</sub>(0⁻) = 9 V，i(0⁻) = 0。求 u<sub>C</sub>(t)。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">s = −1、−3；u<sub>C</sub> = A₁e⁻ᵗ + A₂e⁻³ᵗ；A₁ + A₂ = 9，−A₁ − 3A₂ = 0 → A₁ = 13.5, A₂ = −4.5。</div>
+      <div class="ans">u<sub>C</sub>(t) = 13.5e⁻ᵗ − 4.5e⁻³ᵗ V</div>
+      <div class="note"><b>错因对照</b>：与例 2 同流程（12 V → 9 V），系数按比例缩放（18:−6 = 13.5:−4.5）——同型电路换数字应 3 分钟内完成，这是"流程化"的检验标准。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 4</span><span class="stars">★★</span><span class="qtype">临界全响应</span></div>
+    <p class="qbody">RLC 串联（R = 2 Ω, L = 1 H, C = 1 F），零输入放电，u<sub>C</sub>(0⁻) = 5 V，i(0⁻) = 0。求 u<sub>C</sub>(t)，并求 u<sub>C</sub> 到达极大值的时刻。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">临界重根 s = −1：u<sub>C</sub> = (A₁ + A₂t)e⁻ᵗ；A₁ = 5，u<sub>C</sub>′(0) = A₂ − A₁ = 0 → A₂ = 5。</div>
+      <div class="step">u<sub>C</sub> = 5(1+t)e⁻ᵗ；令 u<sub>C</sub>′ = 5e⁻ᵗ[1 − (1+t)] = −5te⁻ᵗ = 0 → t = 0。</div>
+      <div class="ans">u<sub>C</sub>(t) = 5(1+t)e⁻ᵗ V；极大值在 t = 0（起点即峰值，此后单调衰减）</div>
+      <div class="note"><b>错因对照</b>：与例 3（u<sub>C</sub>(0) = 8）不同，本题 i(0) = 0 时临界响应的峰就在 t = 0——"先冲高"其实只发生在 i(0) &gt; 0 的初始电流推动下。形状结论别背，会令 u<sub>C</sub>′ = 0 现推。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 5</span><span class="stars">★★</span><span class="qtype">欠阻尼响应</span></div>
+    <p class="qbody">RLC 串联（R = 2 Ω, L = 1 H, C = 1/4 F），零输入放电，u<sub>C</sub>(0⁻) = 6 V，i(0⁻) = 0。求 u<sub>C</sub>(t)。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">s = −1 ± j√3；u<sub>C</sub> = e⁻ᵗ(B₁cos√3t + B₂sin√3t)；B₁ = 6，u<sub>C</sub>′(0) = B₂√3 − B₁ = 0 → B₂ = 6/√3 = 2√3。</div>
+      <div class="ans">u<sub>C</sub>(t) = e⁻ᵗ[6cos√3·t + 2√3·sin√3·t] V</div>
+      <div class="note"><b>错因对照</b>：B₂ = 6/√3 忘化简成 2√3 不扣分，但导数初条件漏乘 √3（漏链式）就全错。和例 4 同结构——刷到第二次应是肌肉记忆。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 6</span><span class="stars">★★★</span><span class="qtype">直流激励全响应</span></div>
+    <p class="qbody">RLC 串联（R = 4 Ω, L = 1 H, C = 1/3 F）零状态接 6 V 直流源。求 u<sub>C</sub>(t) 与 i(t)。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">特解 u<sub>C</sub>p = 6；通解 6 + A₁e⁻ᵗ + A₂e⁻³ᵗ。A₁ + A₂ = −6，−A₁ − 3A₂ = 0 → A₁ = −9, A₂ = 3。</div>
+      <div class="step">u<sub>C</sub> = 6 − 9e⁻ᵗ + 3e⁻³ᵗ V。i = C·du<sub>C</sub>/dt = (1/3)(9e⁻ᵗ − 9e⁻³ᵗ) = 3e⁻ᵗ − 3e⁻³ᵗ A。</div>
+      <div class="ans">u<sub>C</sub> = 6 − 9e⁻ᵗ + 3e⁻³ᵗ V；i = 3(e⁻ᵗ − e⁻³ᵗ) A</div>
+      <div class="note"><b>错因对照</b>：i 由 C·du<sub>C</sub>/dt 求，别去另解 i 的二阶方程——同根因方程解一次就够。i(0) = 0 ✓、i(∞) = 0 ✓（稳态开路）双自检。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 7</span><span class="stars">★★</span><span class="qtype">非零初始电流 · 陷阱</span></div>
+    <p class="qbody">RLC 串联（R = 4 Ω, L = 1 H, C = 1/3 F）零输入，u<sub>C</sub>(0⁻) = 6 V，i(0⁻) = 2 A（方向为放电电流正向）。求 u<sub>C</sub>(t)。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">s = −1、−3；A₁ + A₂ = 6；u<sub>C</sub>′(0) = i(0)/C = 2 × 3 = 6 → −A₁ − 3A₂ = 6。</div>
+      <div class="step">两式相加：−2A₂ = 12 → A₂ = −6 → A₁ = 12。</div>
+      <div class="ans">u<sub>C</sub>(t) = 12e⁻ᵗ − 6e⁻³ᵗ V</div>
+      <div class="note"><b>错因对照</b>：i(0) ≠ 0 时最常见的错是把 u<sub>C</sub>′(0) 当 0 处理（照搬 i(0)=0 的模板）。1/C = 3 这个乘子漏掉，系数全错——导数桥每次都走，别信手感。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 8</span><span class="stars">★★</span><span class="qtype">并联 GCL 对偶</span></div>
+    <p class="qbody">RLC <b>并联</b>：R = 1/2 Ω, L = 1 H, C = 1/4 F，求响应的判型（响应量为 u<sub>C</sub>）与特征根。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">并联 α = 1/(2RC) = 1/(2 × 0.5 × 0.25) = 4；ω₀ = 1/√(LC) = 1/√(1/4) = 2 → α &gt; ω₀ 过阻尼。</div>
+      <div class="step">s = −4 ± √(16 − 4) = −4 ± 2√3。</div>
+      <div class="ans">过阻尼，s = −4 ± 2√3</div>
+      <div class="note"><b>错因对照</b>：并联的 α 是 1/2RC 不是 R/2L——两套公式串门是本课头号概念错。对偶记忆法：串联"R 压 L"、并联"R 压 C"（R 都在分母位压谁，看它跟谁并联/串联的拓扑对偶）。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 9</span><span class="stars">★★</span><span class="qtype">品质因数 · 概念</span></div>
+    <p class="qbody">欠阻尼基准组（R = 2 Ω, L = 1 H, C = 1/4 F）：求品质因数 Q 与振荡角频率 ω<sub>d</sub>，并回答：R 增大时 Q 和振荡各怎么变？</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step">Q = ω₀L/R = 2 × 1/2 = 1（或 Q = ω₀/2α = 2/2 = 1）；ω<sub>d</sub> = √3 rad/s。</div>
+      <div class="step">R 增大 → α = R/2L 增大 → Q 减小、ω<sub>d</sub> 减小；α 追上 ω₀ 时（R = 4）振荡消失（临界 R = ω₀·2L？—— 串联临界 R = 2√(L/C) = 4 Ω）。</div>
+      <div class="ans">Q = 1，ω<sub>d</sub> = √3 rad/s；R 增大 → Q 变小、振荡变慢变弱，R 到 4 Ω 振荡消失</div>
+      <div class="note"><b>错因对照</b>：Q 的物理义 = 储能 / 每周期耗能之比。"阻尼是电阻在吃能量"——R 越大吃得越快，振荡越快死。这条直觉直接衔接第 6 课《谐振与互感特训》的 Q 定义，先在此埋点。</div>
+    </details>
+  </div>
+
+  <div class="q">
+    <div class="qhead"><span class="qno">练 10</span><span class="stars">★★★</span><span class="qtype">综合压轴 · 端口戴维南+判型+全响应</span></div>
+    <p class="qbody">电路：储能支路 L = 1 H 与 C = 1/4 F 串联，接到含源直流电阻网络上。独立源置零后从储能支路端口求得 R<sub>eq</sub> = 2 Ω；换路后网络对支路提供稳态充电，u<sub>C</sub>(∞) = 8 V；初始状态 u<sub>C</sub>(0⁻) = 0，i<sub>L</sub>(0⁻) = 0。判断型、求 u<sub>C</sub>(t)。</p>
+    <details class="sol"><summary>对答案</summary>
+      <div class="step"><b>① 判型</b>：R<sub>eq</sub> = 2, L = 1, C = 1/4 → α = 1，ω₀ = 2 → 欠阻尼，s = −1 ± j√3（基准欠阻尼组）。</div>
+      <div class="step"><b>② 特解</b>：u<sub>C</sub>p = 8（给定稳态）。</div>
+      <div class="step"><b>③</b>：u<sub>C</sub> = 8 + e⁻ᵗ(B₁cos√3t + B₂sin√3t)。</div>
+      <div class="step"><b>④</b>：u<sub>C</sub>(0) = 8 + B₁ = 0 → B₁ = −8；u<sub>C</sub>′(0) = (−B₁ + B₂√3) − 0 = 0 → B₂ = −8/√3。</div>
+      <div class="ans">u<sub>C</sub>(t) = 8 − e⁻ᵗ[8cos√3·t + (8/√3)sin√3·t] V　(t ≥ 0)，欠阻尼</div>
+      <div class="note"><b>错因对照</b>：三步陷阱全齐——端口 R 判型（不是网络里某个电阻）、特解 8 不是 0、欠阻尼导数乘积法则。全对的同学说明第 3、4 课合流了。验算：t=0 → 8−8=0 ✓；u<sub>C</sub>′(0) = 8 − 8 = 0 ✓（欠阻尼充电过冲，u<sub>C</sub> 峰值约 12.6 V 超过终值 8 —— 欠阻尼的过冲签名）。</div>
+    </details>
+  </div>
+
+  <h3 class="block">对答案与过关标准</h3>
+  <table class="cmp">
+    <tr><th>得分</th><th>判定</th><th>动作</th></tr>
+    <tr><td>≥ 9 / 10</td><td>过关</td><td>下一课《正弦稳态与功率特训》—— 直流引擎开进交流世界</td></tr>
+    <tr><td>7 ~ 8</td><td>薄弱</td><td>重做错题 + 回本课对应小节（错因对照里已标注）</td></tr>
+    <tr><td>≤ 6</td><td>回炉</td><td>回知识轮第 4 课《二阶动态电路》重学判型，隔天重刷整套</td></tr>
+  </table>
+</section>
+
+<!-- ================= 六、自测清单 ================= -->
+<section class="card">
+  <h2><span class="secno">陆</span>过关自测清单</h2>
+  <ul class="check">
+    <li>给 R、L、C 三秒判型，并写出特征根（三组基准参数倒背如流）</li>
+    <li>串联 α = R/2L、并联 α = 1/2RC 两套公式不串门</li>
+    <li>会用"根和 = −2α、根积 = ω₀²"反推参数</li>
+    <li>三种型的齐次解形状闭眼写对（含临界的 t 因子）</li>
+    <li>u<sub>C</sub>′(0⁺) = i<sub>L</sub>(0⁺)/C 这座"导数桥"每题都走、1/C 乘子不漏</li>
+    <li>欠阻尼求导时乘积法则不丢 e⁻ᵗ 项</li>
+    <li>判型用的 R 是端口等效电阻——复杂网络先做"置零源求 R<sub>eq</sub>"</li>
+    <li>零状态充电 = 零输入放电的镜像（系数反号）这个直觉已建立</li>
+  </ul>
+</section>
+
+<!-- ================= 下一课预告 ================= -->
+<a href="index.html" class="next-card">
+  <div class="dir">下一课预告 · 每周一课</div>
+  <div class="title">第 5 课《正弦稳态与功率特训》—— 相量法 + 功率三件套 + 功率因数 20+ 题，下周上线</div>
+</a>
+
+<div class="pager">
+  <a href="index.html">
+    <div class="dir">← 返回目录</div>
+    <div class="title">阶段 1 · 刷题轮</div>
+  </a>
+  <a href="../阶段1_电路深化/04_二阶动态电路.html">
+    <div class="dir">错题回溯 · 知识轮</div>
+    <div class="title">第 4 课 · 二阶动态电路</div>
+  </a>
+</div>
+
+<footer>
+  阶段 1 · 刷题轮 · 第 4 课 二阶动态特训 ｜ <a href="index.html">返回刷题轮目录</a> ｜ <a href="../index.html">电网备考首页</a><br>
+  <span style="font-size:12px;">做完记得回目录打卡：把限时训练成绩告诉我（如 9/10），我更新进度并开下一课</span>
+</footer>
+
+</div>
+</body>
+</html>
